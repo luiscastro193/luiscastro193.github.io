@@ -2,6 +2,7 @@
 import hash from 'https://luiscastro193.github.io/hasher/hasher.js';
 
 async function hasUpdated(oldResponse, newResponse) {
+	if (oldResponse == newResponse) return false;
 	const etags = [...arguments].map(response => response.headers.get('etag')?.trim().replace(/^W\//, ''));
 	if (etags[0] && etags[0] == etags[1]) return false;
 	if (etags.every(etag => etag?.length >= 34)) return true;
@@ -19,6 +20,14 @@ function isValid(request) {
 }
 
 const myClients = new Map();
+const owners = new Map();
+
+function getClientId(event) {
+	if (event.request.mode == 'navigate') return event.resultingClientId || event.clientId;
+	const owner = owners.get(event.clientId) || event.clientId;
+	if (event.resultingClientId) owners.set(event.resultingClientId, owner);
+	return owner;
+}
 
 function getClient(clientId) {
 	let client = myClients.get(clientId);
@@ -36,10 +45,15 @@ async function markReload(oldResponse, newResponse, client) {
 		client.reload = true;
 }
 
-async function reload(clientId) {
-	const client = await clients.get(clientId);
-	if (client) client.postMessage(null);
-	else return true;
+async function reload(client, clientId) {
+	const target = await clients.get(clientId);
+
+	if (target) {
+		client.found = true;
+		target.postMessage(null);
+	}
+	else
+		return client.found;
 }
 
 addEventListener('message', event => {
@@ -50,8 +64,8 @@ addEventListener('message', event => {
 async function safeReload(client, clientId) {
 	const maxTime = Date.now() + 10000;
 	
-	while (!client.reloaded && !await reload(clientId) && Date.now() < maxTime)
-		await new Promise(resolve => setTimeout(resolve));
+	while (!client.reloaded && !await reload(client, clientId) && Date.now() < maxTime)
+		await new Promise(resolve => setTimeout(resolve, 10));
 	
 	myClients.delete(clientId);
 };
@@ -126,7 +140,7 @@ addEventListener('fetch', event => {
 	event.respondWith(raced.then(myRaced => myRaced.clone()));
 	
 	if (mayReload) {
-		var clientId = event.resultingClientId || event.clientId;
+		var clientId = getClientId(event);
 		if (clientId) {
 			var client = getClient(clientId);
 			client.petitions++;
