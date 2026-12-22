@@ -1,9 +1,20 @@
 <svg viewBox="0 0 8 8" shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg">
-	<clipPath id="clip">
-		<rect width="8" height="8" rx=".5" />
-	</clipPath>
+	<defs>
+		<path id="wave" d="M0,-.5
+			a.5,.5 0 0 1 .5,.5 v2 a.5,.5 0 0 0 .5,.5 a.5,.5 0 0 1 .5,.5 v1
+			a.5,.5 0 0 0 1,0 v-1 a.5,.5 0 0 1 .5,-.5 h2 a.5,.5 0 0 0 .5,-.5 v-1
+			a.5,.5 0 0 1 1,0 v1 a.5,.5 0 0 0 .5,.5 a.5,.5 0 0 1 .5,.5 v2 a.5,.5 0 0 0 .5,.5
+			V9 H0 z
+			M3.5,1 a.5,.5 0 0 0 1,0 a.5,.5 0 0 0 -1,0 z" />
+		<clipPath id="clip">
+			<rect width="8" height="8" rx=".5" />
+		</clipPath>
+	</defs>
 	<g clip-path="url(#clip)">
-		<rect width="8" height="8" fill="lightseagreen" />
-		<path fill="teal" d="M-.5,2.5v-3h1v2.5a.5,.5 0 0 0 .5,.5a.5,.5 0 0 1 .5,.5v1a.5,.5 0 0 0 1,0v-1a.5,.5 0 0 1 .5,-.5h2a.5,.5 0 0 0 .5,-.5v-1a.5,.5 0 0 1 1,0v1a.5,.5 0 0 0 .5,.5a.5,.5 0 0 1 .5,.5v2a.5,.5 0 0 0 .5,.5h.5v3h-1v-2.5a.5,.5 0 0 0 -.5,-.5a.5,.5 0 0 1 -.5,-.5v-1a.5,.5 0 0 0 -1,0v1a.5,.5 0 0 1 -.5,.5h-2a.5,.5 0 0 0 -.5,.5v1a.5,.5 0 0 1 -1,0v-1a.5,.5 0 0 0 -.5,-.5a.5,.5 0 0 1 -.5,-.5v-2a.5,.5 0 0 0 -.5,-.5zM-.5,8.5v-3h.5a.5,.5 0 0 1 .5,.5v2.5zM1.5,1v-1.5h1v1.5a.5,.5 0 0 1 -1,0zM4,3.5a.5,.5 0 0 0 0,1a.5,.5 0 0 0 0,-1zM3.5,1a.5,.5 0 0 1 1,0a.5,.5 0 0 1 -1,0zM3.5,7a.5,.5 0 0 1 1,0a.5,.5 0 0 1 -1,0zM5.5,8.5v-1.5a.5,.5 0 0 1 1,0v1.5zM8.5,2.5h-.5a.5,.5 0 0 1 -.5,-.5v-2.5h1z" />
+		<rect width="8" height="8" fill="teal" />
+		<use href="#wave" y="-3" fill="lightseagreen" />
+		<use href="#wave" fill="teal" />
+		<use href="#wave" y="3" fill="lightseagreen" />
+		<use href="#wave" y="6" fill="teal" />
 	</g>
 </svg>
